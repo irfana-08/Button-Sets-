@@ -1,0 +1,276 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  :root {
+    --me-petrol: #164E63;
+    --me-petrol-hover: #103F50;
+    --me-petrol-pressed: #0B3240;
+
+    --me-plum: #8B6B8F;
+    --me-plum-hover: #765879;
+    --me-plum-pressed: #634765;
+
+    --me-evergreen: #286B57;
+    --me-evergreen-hover: #205744;
+    --me-evergreen-pressed: #184536;
+
+    --me-berry: #A33D52;
+    --me-berry-hover: #873044;
+    --me-berry-pressed: #6E2638;
+
+    --me-gold: #B18A52;
+    --me-gold-hover-bg: #F0E5D2;
+    --me-gold-pressed-bg: #E5D4B9;
+
+    --me-ivory: #F7F4EF;
+    --me-charcoal: #292B2C;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--me-ivory);
+    color: var(--me-charcoal);
+  }
+}
+
+/* ==========================================================================
+   MIDNIGHT ELEGANCE — REDESIGNED BUTTON SET
+   Consistent geometry, 200ms tactile transitions, real :hover & :active states
+   ========================================================================== */
+
+.me-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 44px;
+  padding: 0.625rem 1.375rem;
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  user-select: none;
+  border-width: 1px;
+  border-style: solid;
+  transition-property: background-color, border-color, color, box-shadow, transform;
+  transition-duration: 210ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.me-btn:focus-visible {
+  outline: 2px solid #B18A52;
+  outline-offset: 3px;
+}
+
+.me-btn-icon-well {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+  transition: transform 210ms cubic-bezier(0.16, 1, 0.3, 1), background-color 210ms ease;
+}
+
+/* A. Primary Button — Petrol Blue (#164E63 -> #103F50 -> #0B3240) */
+.me-btn-primary {
+  background-color: #164E63;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 2px 6px rgba(22, 78, 99, 0.18),
+    0 1px 2px rgba(41, 43, 44, 0.10);
+}
+.me-btn-primary .me-btn-icon-well {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+.me-btn-primary:hover,
+.me-btn-primary.me-state-hover {
+  background-color: #103F50;
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 8px 18px -4px rgba(16, 63, 80, 0.32),
+    0 2px 5px rgba(41, 43, 44, 0.12);
+  transform: translateY(-1px);
+}
+.me-btn-primary:active,
+.me-btn-primary.me-state-pressed {
+  background-color: #0B3240;
+  border-color: rgba(11, 50, 64, 0.9);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.28),
+    0 1px 2px rgba(41, 43, 44, 0.12);
+  transform: translateY(1.5px) scale(0.982);
+}
+
+/* B. Secondary Button — Dusty Plum (#8B6B8F -> #765879 -> #634765) */
+.me-btn-secondary {
+  background-color: #8B6B8F;
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 2px 6px rgba(139, 107, 143, 0.20),
+    0 1px 2px rgba(41, 43, 44, 0.08);
+}
+.me-btn-secondary .me-btn-icon-well {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+.me-btn-secondary:hover,
+.me-btn-secondary.me-state-hover {
+  background-color: #765879;
+  border-color: rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 8px 18px -4px rgba(118, 88, 121, 0.34),
+    0 2px 5px rgba(41, 43, 44, 0.10);
+  transform: translateY(-1px);
+}
+.me-btn-secondary:active,
+.me-btn-secondary.me-state-pressed {
+  background-color: #634765;
+  border-color: rgba(99, 71, 101, 0.9);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.25),
+    0 1px 2px rgba(41, 43, 44, 0.10);
+  transform: translateY(1.5px) scale(0.982);
+}
+
+/* C. Success Button — Evergreen (#286B57 -> #205744 -> #184536) */
+.me-btn-success {
+  background-color: #286B57;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 2px 6px rgba(40, 107, 87, 0.18),
+    0 1px 2px rgba(41, 43, 44, 0.09);
+}
+.me-btn-success .me-btn-icon-well {
+  background-color: rgba(255, 255, 255, 0.17);
+}
+.me-btn-success:hover,
+.me-btn-success.me-state-hover {
+  background-color: #205744;
+  border-color: rgba(255, 255, 255, 0.20);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 8px 18px -4px rgba(32, 87, 68, 0.32),
+    0 2px 5px rgba(41, 43, 44, 0.12);
+  transform: translateY(-1px);
+}
+.me-btn-success:active,
+.me-btn-success.me-state-pressed {
+  background-color: #184536;
+  border-color: rgba(24, 69, 54, 0.9);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.28),
+    0 1px 2px rgba(41, 43, 44, 0.12);
+  transform: translateY(1.5px) scale(0.982);
+}
+
+/* D. Danger Button — Berry Red (#A33D52 -> #873044 -> #6E2638) */
+.me-btn-danger {
+  background-color: #A33D52;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 2px 6px rgba(163, 61, 82, 0.20),
+    0 1px 2px rgba(41, 43, 44, 0.10);
+}
+.me-btn-danger .me-btn-icon-well {
+  background-color: rgba(255, 255, 255, 0.17);
+}
+.me-btn-danger:hover,
+.me-btn-danger.me-state-hover {
+  background-color: #873044;
+  border-color: rgba(255, 255, 255, 0.20);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    0 8px 18px -4px rgba(135, 48, 68, 0.34),
+    0 2px 5px rgba(41, 43, 44, 0.12);
+  transform: translateY(-1px);
+}
+.me-btn-danger:active,
+.me-btn-danger.me-state-pressed {
+  background-color: #6E2638;
+  border-color: rgba(110, 38, 56, 0.9);
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.28),
+    0 1px 2px rgba(41, 43, 44, 0.12);
+  transform: translateY(1.5px) scale(0.982);
+}
+
+/* E. Outline Button — Antique Gold (#B18A52 border/text -> #F0E5D2 hover -> #E5D4B9 pressed) */
+.me-btn-outline {
+  background-color: transparent;
+  border-color: #B18A52;
+  color: #B18A52;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(177, 138, 82, 0.06);
+}
+.me-btn-outline .me-btn-icon-well {
+  background-color: rgba(177, 138, 82, 0.12);
+}
+.me-btn-outline:hover,
+.me-btn-outline.me-state-hover {
+  background-color: #F0E5D2;
+  border-color: #B18A52;
+  color: #8B6836;
+  box-shadow: 0 6px 14px -4px rgba(177, 138, 82, 0.24);
+  transform: translateY(-1px);
+}
+.me-btn-outline:active,
+.me-btn-outline.me-state-pressed {
+  background-color: #E5D4B9;
+  border-color: #9A7541;
+  color: #725429;
+  box-shadow: inset 0 2px 3px rgba(114, 84, 41, 0.18);
+  transform: translateY(1.5px) scale(0.982);
+}
+
+/* Dark surface readability compensation for Outline Button when previewed on Midnight Charcoal */
+.me-surface-dark .me-btn-outline {
+  color: #D4B27D;
+  border-color: #B18A52;
+}
+.me-surface-dark .me-btn-outline:hover,
+.me-surface-dark .me-btn-outline.me-state-hover {
+  background-color: #F0E5D2;
+  border-color: #B18A52;
+  color: #7D5D2E;
+}
+.me-surface-dark .me-btn-outline:active,
+.me-surface-dark .me-btn-outline.me-state-pressed {
+  background-color: #E5D4B9;
+  border-color: #9A7541;
+  color: #654922;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .me-btn,
+  .me-btn-icon-well {
+    transition-duration: 0.01ms !important;
+  }
+  .me-btn:hover,
+  .me-btn:active,
+  .me-btn.me-state-hover,
+  .me-btn.me-state-pressed {
+    transform: none;
+  }
+}

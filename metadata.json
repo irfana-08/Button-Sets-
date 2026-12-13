@@ -1,0 +1,6 @@
+{
+  "name": "Redesign a Button Set",
+  "description": "A Midnight Elegance UI/UX design system showcase presenting five redesigned interactive button variants across Normal, Hover, and Pressed states.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
